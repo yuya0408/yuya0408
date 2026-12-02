@@ -4,7 +4,7 @@ LLMの推論基盤からRAG・AIエージェントまで、LLMシステムを作
 
 ## LLM推論基盤・OSS
 
-- **[toolcall-serving-bench](https://github.com/yuya0408/toolcall-serving-bench)** — NVIDIA L4 1台で5つの推論エンジンと量子化の組み合わせを比べ、ツール呼び出しの精度で足切りして構成を選んだ。<br>
+- **[toolcall-serving-bench](https://github.com/yuya0408/toolcall-serving-bench)** — NVIDIA GPUで推論エンジンを選ぶときに見るべき点を、同じ8BモデルをL4 1台の上で5つの推論エンジンと量子化の組み合わせで動かし、実測で特定した。<br>
   速さの差を決めたのは、エンジンの違いより量子化の方式だった。
 - **[vllm-mlx](https://github.com/waybarrios/vllm-mlx)**(OSS) — 推論エンジンの不具合2件(生成失敗時に空の応答を返す、会話の続きでキャッシュが効かない)を修正した。<br>
   [PR #825](https://github.com/waybarrios/vllm-mlx/pull/825) / [PR #871](https://github.com/waybarrios/vllm-mlx/pull/871)(どちらもマージ済み)
