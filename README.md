@@ -8,8 +8,8 @@ LLMの推論基盤からRAG・AIエージェントまで、LLMシステムの構
 
 - **[toolcall-serving-bench](https://github.com/yuya0408/toolcall-serving-bench)** — 同じ8Bモデル(Qwen3-8B)を、NVIDIA L4 1台で5つの推論エンジンと量子化の組み合わせに載せ、ツール呼び出しの精度とレイテンシを測った。精度で足切りしてGPUの台数から構成を選び、その選定を左右した要因(プリフィルの重さ・量子化の計算の形・エンジンの既定値)を特定した。律速はプリフィルの計算で、速さの差はエンジンの違いより、量子化がプリフィルまで軽くするかで付いた。
 - **[vLLM・SGLang・TensorRT-LLMをクラウドGPUで動かしたら、それぞれの個性が見えてきた](https://zenn.dev/yuya0408/articles/llm-serving-engines-on-l4)** — 同じモデル・同じGPU(NVIDIA L4)・同じリクエストでも、入力・量子化・容量・溢れたときの動き・観測の5か所で条件が揃わないことを、3エンジンを動かして確かめた記録
-- **[vllm-mlx](https://github.com/waybarrios/vllm-mlx)** — 推論エンジンが生成に失敗したとき、エラーではなく空の応答を返していた不具合を修正。<br>
-  [PR #825](https://github.com/waybarrios/vllm-mlx/pull/825)(マージ済み)
+- **[vllm-mlx](https://github.com/waybarrios/vllm-mlx)** — 推論エンジンが生成に失敗したとき、エラーではなく空の応答を返していた不具合と、会話の続きでプレフィックスキャッシュが効かない問題を修正。<br>
+  [PR #825](https://github.com/waybarrios/vllm-mlx/pull/825) / [PR #871](https://github.com/waybarrios/vllm-mlx/pull/871)(どちらもマージ済み)
 
 ## AIエージェントの遅れ・失敗を切り分ける
 
@@ -21,6 +21,7 @@ LLMの推論基盤からRAG・AIエージェントまで、LLMシステムの構
   記事: [前編](https://zenn.dev/yuya0408/articles/yolo-vs-vlm-background) / [後編](https://zenn.dev/yuya0408/articles/yolo-vs-vlm-evaluation-pitfall)
 - **[gbrain-embedding-eval](https://github.com/yuya0408/gbrain-embedding-eval)** — 個人用RAGの埋め込みモデル6候補を「足切り → Cochran's Q検定 → スループット実測」で選び直した。上位4モデルの品質差は検出できず(`p=0.449`)、スループットで決めた。既定のモデルからの移行で、gbrain本体の検索MRRは`0.336 → 0.676`。<br>
   記事: [Zenn](https://zenn.dev/yuya0408/articles/gbrain-embedding-eval)
+- **[LLM-as-a-Judgeを使うときはバイアスに注意する](https://zenn.dev/yuya0408/articles/llm-as-judge-cutoff-not-ranking)** — LLMに採点させた数値で信頼できるのは、明らかに弱い候補を落とすところまで。RAGの生成モデル選定を例に、judgeの選び方・人の判定との答え合わせ・位置と長さのバイアス・小さな点差の読み方の落とし穴をまとめた記録
 
 ## MLモデルを運用に乗せる
 
